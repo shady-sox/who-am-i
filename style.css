@@ -14,7 +14,9 @@
   --transition: all 0.2s ease;
 }
 
-- {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -77,6 +79,7 @@ body {
   display: flex;
   gap: 12px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* Solid, Matte Buttons (No Light/Glow) */
@@ -96,7 +99,7 @@ body {
   background: var(--accent-muted);
   color: #ffffff;
   border: 1px solid var(--accent-muted);
-  box-shadow: none; /* Removed glow */
+  box-shadow: none;
 }
 
 .btn-primary:hover {
@@ -149,7 +152,7 @@ body {
 .content-grid {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 32px;
 }
 
 .card {
@@ -157,8 +160,9 @@ body {
   border: 1px solid var(--border-card);
   border-radius: var(--radius);
   padding: 32px;
+  margin-bottom: 8px;
   transition: var(--transition);
-  box-shadow: none; /* Clean matte look */
+  box-shadow: none;
 }
 
 .card:hover {
@@ -234,8 +238,9 @@ body {
 
 .skill-item {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 6px;
   padding: 16px;
   background: #101520;
   border: 1px solid var(--border-card);
@@ -265,6 +270,12 @@ body {
 }
 
 /* Featured Projects */
+.projects-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .project-card {
   background: #101520;
   border: 1px solid var(--border-card);
@@ -314,6 +325,7 @@ body {
 }
 
 /* Contact Links */
+.contact-buttons,
 .contact-links {
   display: flex;
   gap: 12px;
@@ -367,15 +379,4 @@ footer {
     text-align: center;
     gap: 18px;
   }
-}
-
-/* Add clear vertical spacing between cards */
-.content-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 32px; /* Increases space between sections */
-}
-
-.card {
-  margin-bottom: 8px; /* Extra safety margin to keep cards well separated */
 }
